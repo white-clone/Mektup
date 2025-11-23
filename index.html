@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Öğretmenler Günü</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe4d1, #ffe3f7);
+    font-family: Arial, sans-serif;
+  }
+
+  /* Arka plandaki uçuşan emojiler */
+  .bg-emoji {
+    position: absolute;
+    font-size: 38px;
+    opacity: 0.55;
+    animation: floatEmojis 10s infinite linear;
+  }
+
+  @keyframes floatEmojis {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-120vh); }
+  }
+
+  /* Konteyner */
+  .container {
+    position: relative;
+    width: 330px;
+    cursor: pointer;
+  }
+
+  /* Zarf kutusu */
+  .envelope-box {
+    background: #e3a873;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 6px 28px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: visible;
+  }
+
+  /* Zarf */
+  .envelope {
+    width: 300px;
+    height: 200px;
+    background: #d3975f;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Zarf kapağı */
+  .envelope:before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #c2854e;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    transform-origin: top;
+    transition: 1s;
+  }
+
+  /* Zarf üstündeki mesaj */
+  .envelope-message {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    z-index: 5;
+    transition: 0.6s;
+  }
+
+  /* Zarf üstündeki emojiler */
+  .emoji {
+    position: absolute;
+    font-size: 24px;
+    z-index: 6;
+    transition: 0.5s;
+  }
+
+  /* Mektup */
+  .letter {
+    width: 260px;
+    background: white;
+    border-radius: 10px;
+    padding: 18px;
+    position: absolute;
+    left: 20px;
+    top: 120px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+
+  /* Mektup yazısı */
+  .letter h3 {
+    margin-top: 0;
+  }
+
+  /* Açılınca animasyonlar */
+  .open .envelope:before {
+    transform: rotateX(180deg);
+  }
+
+  .open .letter {
+    opacity: 1;
+    transform: translateY(-80px);
+  }
+
+  .open .envelope-message {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .open .emoji {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  /* Konfeti parçaları */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 14px;
+    opacity: 0;
+    animation: fall 1.2s forwards ease-in;
+  }
+
+  @keyframes fall {
+    from { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    to { transform: translateY(150px) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Arka planda uçuşan emojiler -->
+<script>
+  const bgEmojis = ["📚","🍀","✨","🌟","💛","📖","🎉","📝"];
+  for(let i=0; i<12; i++){
+    const e = document.createElement("div");
+    e.className = "bg-emoji";
+    e.innerText = bgEmojis[Math.floor(Math.random()*bgEmojis.length)];
+    e.style.left = Math.random()*100 + "vw";
+    e.style.animationDelay = Math.random()*10 + "s";
+    e.style.fontSize = (30 + Math.random()*20) + "px";
+    document.body.appendChild(e);
+  }
+</script>
+
+<div class="container" onclick="openEnvelope()">
+  <div class="envelope-box">
+
+    <!-- Rastgele emojiler -->
+    <div class="emoji" style="top:-10px; left:10px;">🎉</div>
+    <div class="emoji" style="top:-10px; right:10px;">📚</div>
+    <div class="emoji" style="bottom:-10px; left:20px;">✨</div>
+    <div class="emoji" style="bottom:-10px; right:20px;">🌟</div>
+
+    <div class="envelope">
+      <div class="envelope-message">
+        Hey Öğretmenim!<br> Sana bir mesajım var ✉️
+      </div>
+    </div>
+
+    <div class="letter">
+      <h3>❤️ Mesajım</h3>
+      <p>
+        Değerli meslektaşım,<br>
+        Öğretmenler Günün kutlu olsun!<br>
+        Emeklerin ve yüreğin için teşekkür ederim.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function openEnvelope() {
+  const container = document.querySelector(".container");
+  const box = document.querySelector(".envelope-box");
+
+  container.classList.toggle("open");
+
+  // Konfeti efekti
+  for (let i = 0; i < 25; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = (Math.random() * 280 + 20) + "px";
+    c.style.top = "-20px";
+    c.style.backgroundColor = ["#ff4d6d","#ffd93d","#4dd4ac","#5cb3ff"][Math.floor(Math.random()*4)];
+    c.style.transform = `rotate(${Math.random()*360}deg)`;
+    box.appendChild(c);
+
+    setTimeout(()=>{ c.remove(); }, 1200);
+  }
+}
+</script>
+
+</body>
+</html>
